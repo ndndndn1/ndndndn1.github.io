@@ -1,32 +1,32 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-05",
   "owner": "ndndndn1",
   "disclosure": "Public index contains reviewed public integration assets and only the currently selected private weekly project; prior private-project inventory is omitted.",
   "active_project": {
-    "name": "mes-incident-evidence-packet",
+    "name": "mes-agent-action-safety-gate",
     "repository_url": null,
     "private": true,
     "status": "blocked_repository_creation",
     "description": [
-      "MES 장애 전후 이기종 증거를 시간창·자산 의존 경로로 묶되 root cause를 확정하지 않는 사람 검토용 packet입니다.",
-      "33개 작성자 테스트와 CLI·live REST·MCP parity 통과; private 저장소 생성·push는 인증/도구 부재로 막혔습니다."
+      "MES AI Agent action을 실행 전에 tool schema·역할·site·상태 precondition·idempotency·분리 승인으로 결정형 dry-run 검사합니다.",
+      "34개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 실행 0건; private 저장소 생성·push는 도구/인증 부재로 막혔습니다."
     ],
-    "sprint_start": "2026-11-28",
-    "sprint_end": "2026-12-04"
+    "sprint_start": "2026-12-05",
+    "sprint_end": "2026-12-11"
   },
   "projects": [
     {
-      "name": "mes-incident-evidence-packet",
+      "name": "mes-agent-action-safety-gate",
       "repository_url": null,
       "private": true,
       "status": "blocked_repository_creation",
       "description": [
-        "MES 장애 전후 이기종 증거를 시간창·자산 의존 경로로 묶되 root cause를 확정하지 않는 사람 검토용 packet입니다.",
-        "33개 작성자 테스트와 CLI·live REST·MCP parity 통과; private 저장소 생성·push는 인증/도구 부재로 막혔습니다."
+        "MES AI Agent action을 실행 전에 tool schema·역할·site·상태 precondition·idempotency·분리 승인으로 결정형 dry-run 검사합니다.",
+        "34개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 실행 0건; private 저장소 생성·push는 도구/인증 부재로 막혔습니다."
       ],
-      "sprint_start": "2026-11-28",
-      "sprint_end": "2026-12-04"
+      "sprint_start": "2026-12-05",
+      "sprint_end": "2026-12-11"
     },
     {
       "name": "flow-lineage",

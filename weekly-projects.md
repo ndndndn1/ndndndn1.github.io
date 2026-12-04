@@ -7,8 +7,8 @@
 토요일 오전(한국시간): 출처·전주 결과 점검, 프로젝트 선정, 계획·프로토타입.
 일요일~목요일: 개선·검증. 금요일: 제안서·재현법·한계 작성.
 2시간/일은 초기 운영 가정이며 다음 선정 때 실제 사용시간으로 조정합니다.
-전주 결과: agent-trace-regression-gate (2026-11-21~11-27)는 **blocked_week_plan_incomplete** — 첫날 local 코드·30개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·holdout·실측·제안서는 미완료.
-이번 주 확정: mes-incident-evidence-packet (2026-11-28~12-04, 14시간), **prototype / delivery blocked** — 33개 작성자 테스트와 CLI·live REST·MCP parity 통과; private 저장소 생성은 GitHub 웹 미인증·연결 API 생성 기능 부재로 막힘.
+전주 결과: mes-incident-evidence-packet (2026-11-28~12-04)는 **blocked_week_plan_incomplete** — 첫날 local 코드·33개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·holdout·실측·제안서는 미완료.
+이번 주 확정: mes-agent-action-safety-gate (2026-12-05~12-11, 14시간), **prototype / delivery blocked** — 34개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 실행 0건; private 저장소 생성은 연결 API 생성 기능 부재·로컬 gh 미인증으로 막힘.
 
 ## 선정
 - 목표: 연말까지 안정적 일자리 확보를 돕는 구현·검증·현장 제안 증거.
@@ -215,3 +215,24 @@ project.json: 목적·문맥, 결정형/비결정형, 입력·출력/근거 sche
 - 제외: [R262571](https://www.skcareers.com/Recruit/Detail/R262571) 제조 P&T AI/MES와 [R262569](https://www.skcareers.com/Recruit/Detail/R262569) 제조 AI 장비/품질 자동화는 계약직이라 제외합니다. 삼성전자 DX Data 플랫폼 및 분석은 11/23 마감되어 신규 지원 후보에서 제외합니다.
 - 산업·커뮤니티 변화: [SEMI 2026년 11월 정책 브리프](https://www.semi.org/en/semi-global-policy-brief-nov-2026)는 한국 2027년 chips·AI 예산 21.3조원 제안과 SK하이닉스 Trinity Fab의 2027년 5월 개소 계획을 제시합니다. 장기 산업 방향 신호이며 이번 주 채용 증가나 프로젝트 효과 증거는 아닙니다. 이번 주 관련 MCP/Kubernetes 안정 규격 변경은 확인하지 못해 MCP 2026-07-28 계약을 유지합니다.
 - 전달 상태: local commit `faf94cc`, 12개 파일과 재현 문서를 준비했습니다. GitHub /new는 로그인 화면이고 연결 API에는 repository create가 없어 새 private repository를 생성·push하지 못했습니다. 따라서 **delivery blocked**이며 생성 완료로 표시하지 않습니다. 외부인에게 메시지를 보내지 않았습니다.
+
+
+## 2026-12-05 선정 기록
+
+목적: MES AI Agent가 제안한 action을 실행 전에 tool schema·역할·site·상태 precondition·idempotency·분리 승인으로 결정형 dry-run 검사합니다.
+문맥: 반도체 P&T MES·AI Agent와 제조 AX 플랫폼/API·Tool 연계 수요를 겨냥하되 실제 MES 호출·Agent 실행·정책/인증 저장소는 재구현하지 않습니다.
+
+- 전주 검증 우선 확인: `ndndndn1/mes-incident-evidence-packet` 원격 조회는 404이고 local도 11/28 첫날 commit `faf94cc` 뒤 추가 commit이 없습니다. 독립 30 bundle·adapter·policy freeze·20-case holdout·named MCP client·5쌍 시간측정·제안서가 없어 **blocked_week_plan_incomplete**입니다.
+- 자산 점검: agent-trace-regression-gate는 실행 후 recorded trace 회귀, process-contract-change-gate는 version 간 static schema 변경, mes-incident-evidence-packet은 장애 증거 packet을 담당합니다. 계정 code search에서 실행 전 MES action을 snapshot·exact approval binding으로 검사하는 구현은 찾지 못했습니다. 이번 모듈은 실행 경로를 포함하지 않습니다.
+- 선정 점수(판단 추정): MES Agent action safety gate 5×.90×5÷14h=**1.607**; 제조 ontology mapping review gate 4×.75×4÷14=.857; incident source adapter 확장 4×.80×3÷14=.686. 취업확률·시장통계가 아닙니다. ontology 후보는 5년 경력 요건과 기존 ontology/contract 자산 중복, adapter는 낮은 신규 정보가치로 후순위입니다.
+- 결정형 핵심: canonical hash, action/sequence/call ID, tool allowlist와 typed arguments, caller role/site, frozen snapshot precondition, dry-run·idempotency, approver role·업무분리·scope·exact action hash·expiry, stable finding order와 fail-closed 판정.
+- 비결정형 판단: snapshot·policy의 최신성/권위, action의 의미상 안전성, production 영향, risk exception·실제 실행 승인, 제안서 문맥. `allow_dry_run`은 production 승인도 실행도 아닙니다.
+- 작성 문맥·목적: 반도체/MES 운영 Agent의 write action을 현장 적용 전에 사람이 검토할 수 있는 재현 가능한 admission 증거로 바꾸는 취업 제안용 모듈입니다. 운영 MES와 인증 시스템은 담당자 소유로 남깁니다.
+- 계약: CLI `mes-agent-action-safety --input FILE_OR_DASH`; REST `POST /v1/action-admissions`, `GET /healthz`; MCP 2026-07-28 stateless stdio `audit_mes_agent_actions`. 세 인터페이스는 같은 decision/hash/action/finding/plan envelope를 반환하고 `executed_actions=0`입니다.
+- 첫날 검증: 작성자 테스트 34개, 실제 CLI `allow_dry_run`/1 action/0 findings, live REST health/admission과 CLI structured parity, MCP tools/call structuredContent parity를 통과했습니다. 입력 hash는 `b0b17e0e381b7f40f84513c4947a71f0c9407d9981eec4a48f637f7a83b5c730`, 실제 실행 0건입니다. 독립 정확도·live MES·현장 효과 증거는 아닙니다.
+- 7일 각2h: 12/05 schema/core/interfaces → 12/06 구현 결과를 보기 전 독립 30 action 명세 → 12/07 승인된 REST/MCP/OpenAPI export adapter → 12/08 policy/snapshot/approval adapter·hash freeze → 12/09 20-case holdout 1회 → 12/10 named MCP client·timeout/retry/large input → 12/11 5쌍 manual 대비·제안서.
+- 승격 기준: write 승인·idempotency·precondition critical recall 100%, reviewed safe false block ≤5%, unknown/stale/missing/transport timeout fail-open 0, hash/order 재현, CLI/REST/MCP parity, 실제 MES 실행 0, manual 대비 중앙 검토시간 30% 이상 단축과 정확성 유지. 실패 결과도 보존합니다.
+- 신규 채용 변화: [SK온 R262539](https://www.skcareers.com/Recruit/Detail/R262539)은 12/01 게시·12/31 23:59 마감 정규직 제조 Ontology/Knowledge Graph 역할이지만 관련 경력 5년 이상입니다. [SK AX R262579](https://www.skcareers.com/Recruit/Detail/R262579)은 12/02 게시·2027/01/28 23:59 마감 정규직 제조 AX 플랫폼·AI Agent/API·Tool 연계 역할이지만 제조 IT 경력 5년 이상입니다. 두 공고 모두 TOEIC Speaking 수치가 없어 **확인 필요**이며, 현재 3년 경력 기준 상위 지원 추천으로 올리지 않습니다.
+- 지원 우선순위 유지: [SK AX R262570](https://www.skcareers.com/Recruit/Detail/R262570) 반도체 P&T MES·ETL·AI Agent와 [R262586](https://www.skcareers.com/Recruit/Detail/R262586) MES/장비/품질/자동화 운영은 정규직·관련 경력 3년 이상입니다. 영어 점수는 **확인 필요**입니다. 연구직·계약직은 집계에서 제외했습니다.
+- 산업·커뮤니티 변화: [SEMI 12/03 발표](https://www.semi.org/en/news-media-press/semi-press-releases/press-archive)는 2026 Q3 세계 반도체 장비 매출이 전년동기 45% 증가했다고 보고했습니다. 산업 수요 신호이지 채용 증가·프로젝트 효과 증거는 아닙니다. [Kubernetes 12/01 PSI 진단 글](https://kubernetes.io/blog/)은 AI inference resource contention 가시성을 다뤘으나 이번 MES action 계약을 바꾸는 규격 변화는 아닙니다. MCP 신규 안정 규격은 없어 2026-07-28을 유지합니다.
+- 전달 상태: local commit `20b2e64`, 12개 source/document 파일과 검증된 archive를 준비했습니다. GitHub 연결 API에는 repository create가 없고 local `gh auth status`도 미로그인이어서 새 private repository를 생성·push하지 못했습니다. 따라서 **delivery blocked**이며 생성 완료로 표시하지 않습니다. 외부인에게 메시지를 보내지 않았습니다.

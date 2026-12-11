@@ -7,8 +7,8 @@
 토요일 오전(한국시간): 출처·전주 결과 점검, 프로젝트 선정, 계획·프로토타입.
 일요일~목요일: 개선·검증. 금요일: 제안서·재현법·한계 작성.
 2시간/일은 초기 운영 가정이며 다음 선정 때 실제 사용시간으로 조정합니다.
-전주 결과: mes-incident-evidence-packet (2026-11-28~12-04)는 **blocked_week_plan_incomplete** — 첫날 local 코드·33개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·holdout·실측·제안서는 미완료.
-이번 주 확정: mes-agent-action-safety-gate (2026-12-05~12-11, 14시간), **prototype / delivery blocked** — 34개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 실행 0건; private 저장소 생성은 연결 API 생성 기능 부재·로컬 gh 미인증으로 막힘.
+전주 결과: mes-agent-action-safety-gate (2026-12-05~12-11)는 **blocked_week_plan_incomplete** — 첫날 local 코드·34개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·holdout·실측·제안서는 미완료.
+이번 주 확정: mes-agent-workflow-replay-gate (2026-12-12~12-18, 14시간), **prototype / delivery blocked** — 42개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 tool 실행 0건; private 저장소 생성은 연결 API 생성 기능 부재·GitHub 웹 및 local gh 미인증으로 막힘.
 
 ## 선정
 - 목표: 연말까지 안정적 일자리 확보를 돕는 구현·검증·현장 제안 증거.
@@ -236,3 +236,25 @@ project.json: 목적·문맥, 결정형/비결정형, 입력·출력/근거 sche
 - 지원 우선순위 유지: [SK AX R262570](https://www.skcareers.com/Recruit/Detail/R262570) 반도체 P&T MES·ETL·AI Agent와 [R262586](https://www.skcareers.com/Recruit/Detail/R262586) MES/장비/품질/자동화 운영은 정규직·관련 경력 3년 이상입니다. 영어 점수는 **확인 필요**입니다. 연구직·계약직은 집계에서 제외했습니다.
 - 산업·커뮤니티 변화: [SEMI 12/03 발표](https://www.semi.org/en/news-media-press/semi-press-releases/press-archive)는 2026 Q3 세계 반도체 장비 매출이 전년동기 45% 증가했다고 보고했습니다. 산업 수요 신호이지 채용 증가·프로젝트 효과 증거는 아닙니다. [Kubernetes 12/01 PSI 진단 글](https://kubernetes.io/blog/)은 AI inference resource contention 가시성을 다뤘으나 이번 MES action 계약을 바꾸는 규격 변화는 아닙니다. MCP 신규 안정 규격은 없어 2026-07-28을 유지합니다.
 - 전달 상태: local commit `20b2e64`, 12개 source/document 파일과 검증된 archive를 준비했습니다. GitHub 연결 API에는 repository create가 없고 local `gh auth status`도 미로그인이어서 새 private repository를 생성·push하지 못했습니다. 따라서 **delivery blocked**이며 생성 완료로 표시하지 않습니다. 외부인에게 메시지를 보내지 않았습니다.
+
+
+## 2026-12-12 선정 기록
+
+목적: 기록된 MES Agent tool call/result를 실제 재실행하지 않고 상태기계로 재생해 상태 전이·불변식·종료조건·실패 시 보상 동작을 결정형으로 검증합니다.
+문맥: 반도체 FAB 차세대 MES·Agentic AI의 분석·설계·개발·테스트 품질을 겨냥하되 Agent 실행기·MES connector·LLM judge·실제 write 경로는 재구현하지 않습니다.
+
+- 전주 검증 우선 확인: `ndndndn1/mes-agent-action-safety-gate` 원격 조회는 404이고 local도 12/05 첫날 commit `20b2e64` 뒤 추가 commit이 없습니다. 독립 30-action corpus·adapter·policy freeze·20-case holdout·named client·5쌍 시간측정·제안서가 없어 **blocked_week_plan_incomplete**입니다.
+- 자산 점검: agent-trace-regression-gate는 generic baseline/candidate trace의 correlation·budget 회귀, mes-agent-action-safety-gate는 실행 전 개별 action의 role·site·approval admission, mes-incident-evidence-packet은 장애 증거 묶음을 담당합니다. 계정 code search에서 여러 기록 step을 MES 상태 전이·불변식·terminal·compensation으로 replay하는 구현은 찾지 못했습니다.
+- 선정 점수(판단 추정): MES Agent workflow replay gate 5×.90×5÷14h=**1.607**; Cross-FAB rollout compatibility gate 5×.80×5÷14=1.429; AgentOps quality scorecard 4×.80×4÷14=.914. 취업확률·시장통계가 아닙니다. rollout 후보는 실제 site profile·adapter 부재로 첫 주 성공가능성이 낮고 scorecard는 기존 trace/release gate와 겹칩니다.
+- 결정형 핵심: canonical hash, step sequence, call/result correlation, typed tool 계약, read/write effect 분리, 허용 상태 전이, step별 불변식, terminal assertion, 실패 workflow의 compensation, stable finding order와 fail-closed 판정.
+- 비결정형 판단: 기록·정책의 production 대표성, MES 상태 모델의 의미적 진실성, 예외·위험 승인, 실제 실행·배포, 지원서·제안서 문맥. `replay_pass`는 실행이나 배포 승인이 아닙니다.
+- 작성 문맥·목적: 반도체 제조 Agent의 기록 workflow를 MES 업무 규칙에 따라 재현 가능한 테스트 증거로 바꾸는 취업 제안용 모듈입니다. 현장 상태 모델과 정책 ownership은 담당자 검토로 남깁니다.
+- 계약: CLI `mes-agent-workflow-replay --input FILE_OR_DASH`; REST `POST /v1/replays`, `GET /healthz`; MCP 2026-07-28 stateless stdio `replay_mes_agent_workflow`. 세 인터페이스는 같은 decision/input·state hash/final state/findings/history를 반환하고 `executed_actions=0`, `human_decision=not_determined`입니다.
+- 첫날 검증: 작성자 테스트 42개, 실제 CLI `replay_pass`/5 steps/0 findings, live REST health/replay와 CLI structured parity, MCP tools/call structuredContent parity를 통과했습니다. 입력 hash `17beb734bbc2fe3c57bb7a83bdf58ed06762648f69cfd112534fcb4513a3bda8`, 최종 state hash `0d9e8bd7d52d1d9d2d5c8bbb9039ead77378b33860a8d989c2e97c54a583a27d`, 실제 tool 실행 0건입니다. 독립 정확도·live MES·현장 효과 증거는 아닙니다.
+- 7일 각2h: 12/12 schema/core/interfaces → 12/13 구현 결과를 보기 전 독립 30 workflow 명세 → 12/14 승인된 LangGraph·MCP·MES JSONL adapter → 12/15 상태모델·불변식·terminal·compensation policy/hash freeze → 12/16 20-case holdout 1회 → 12/17 named MCP client·malformed/timeout/retry/large input → 12/18 5쌍 manual 대비·제안서.
+- 승격 기준: transition/invariant/terminal/compensation critical recall 100%, reviewed valid false block ≤5%, unknown transition·누락 result·partial workflow·transport timeout fail-open 0, hash/state history/finding order 재현, CLI/REST/MCP parity, 실제 tool 실행 0, manual 대비 중앙 검토시간 30% 이상 단축과 정확성 유지.
+- 신규 최우선 채용: [SK AX R262657](https://www.skcareers.com/Recruit/Detail/R262657)은 12/08 게시·2027/01/28 23:59 마감 정규직·경력 3년 이상으로 반도체 FAB MES, Agentic AI, RAG/Vector DB, LangChain/LangGraph/MCP, 시스템 표준화·확산, AI 개발도구 기반 테스트 품질을 명시합니다. 외국어는 우대이고 TOEIC Speaking 수치는 미기재라 **확인 필요**입니다.
+- 차순위 신규 채용: [SK Innovation R262588](https://www.skcareers.com/Recruit/Detail/R262588)은 12/07 게시·12/21 23:59 마감 정규직 AI/DT·AgentOps 역할이지만 관련 경력 5년 이상이라 후순위입니다. 영어 점수는 **확인 필요**입니다. [R262661](https://www.skcareers.com/Recruit/Detail/R262661) 미국 인디애나 P&T MES는 계약직이고 영어 커뮤니케이션을 요구해 제외했습니다.
+- 산업 변화: [SEMI 12/09 장비 전망](https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports)은 2026년 세계 장비 매출 1,820억 달러(+35.1%)와 2028년 2,790억 달러를 전망하며 Korea를 2028년까지 상위 3개 장비 지출 지역으로 봅니다. 시장 전망이지 채용·프로젝트 성과 실측은 아닙니다. [SEMI 12/07 credential](https://www.semi.org/en/semi-foundation-launches-industry-validated-semiconductor-credentials-to-strengthen-us-workforce-readiness)은 48개 기업 전문가 참여로 cleanroom·fab maintenance/metrology·equipment maintenance 평가를 공개했으나 미국 중심 신호입니다.
+- 커뮤니티 변화: [Kubernetes 12/08 Kueue 0.21 CapacityBuffer](https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/)는 quota와 실제 capacity를 분리해 Karpenter가 준비된 뒤 workload를 admit하는 Alpha 기능을 추가했습니다. MES workflow replay 계약 변경은 아니며 MCP 신규 안정 규격은 확인되지 않아 2026-07-28을 유지합니다.
+- 전달 상태: local commit `2ae3638`, 12개 source/document 파일과 검증 archive를 준비했습니다. GitHub 연결 API에는 repository create가 없고 웹 `/new`와 local `gh auth status` 모두 미인증이어서 새 private repository를 생성·push하지 못했습니다. 따라서 **delivery blocked**이며 생성 완료로 표시하지 않습니다. 외부인에게 메시지를 보내지 않았습니다.

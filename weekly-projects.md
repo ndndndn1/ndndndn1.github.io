@@ -7,8 +7,8 @@
 토요일 오전(한국시간): 출처·전주 결과 점검, 프로젝트 선정, 계획·프로토타입.
 일요일~목요일: 개선·검증. 금요일: 제안서·재현법·한계 작성.
 2시간/일은 초기 운영 가정이며 다음 선정 때 실제 사용시간으로 조정합니다.
-전주 결과: mes-agent-action-safety-gate (2026-12-05~12-11)는 **blocked_week_plan_incomplete** — 첫날 local 코드·34개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·holdout·실측·제안서는 미완료.
-이번 주 확정: mes-agent-workflow-replay-gate (2026-12-12~12-18, 14시간), **prototype / delivery blocked** — 42개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 tool 실행 0건; private 저장소 생성은 연결 API 생성 기능 부재·GitHub 웹 및 local gh 미인증으로 막힘.
+전주 결과: mes-agent-workflow-replay-gate (2026-12-12~12-18)는 **blocked_week_plan_incomplete** — 첫날 local 코드·42개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·policy freeze·holdout·named client·실측·제안서는 미완료.
+이번 주 확정: mes-fab-rollout-compatibility-gate (2026-12-19~12-25, 14시간), **prototype / delivery blocked** — 47개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 tool 실행 0건; private 저장소 생성은 연결 API 생성 기능 부재와 local gh 미인증으로 막힘.
 
 ## 선정
 - 목표: 연말까지 안정적 일자리 확보를 돕는 구현·검증·현장 제안 증거.
@@ -258,3 +258,23 @@ project.json: 목적·문맥, 결정형/비결정형, 입력·출력/근거 sche
 - 산업 변화: [SEMI 12/09 장비 전망](https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports)은 2026년 세계 장비 매출 1,820억 달러(+35.1%)와 2028년 2,790억 달러를 전망하며 Korea를 2028년까지 상위 3개 장비 지출 지역으로 봅니다. 시장 전망이지 채용·프로젝트 성과 실측은 아닙니다. [SEMI 12/07 credential](https://www.semi.org/en/semi-foundation-launches-industry-validated-semiconductor-credentials-to-strengthen-us-workforce-readiness)은 48개 기업 전문가 참여로 cleanroom·fab maintenance/metrology·equipment maintenance 평가를 공개했으나 미국 중심 신호입니다.
 - 커뮤니티 변화: [Kubernetes 12/08 Kueue 0.21 CapacityBuffer](https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/)는 quota와 실제 capacity를 분리해 Karpenter가 준비된 뒤 workload를 admit하는 Alpha 기능을 추가했습니다. MES workflow replay 계약 변경은 아니며 MCP 신규 안정 규격은 확인되지 않아 2026-07-28을 유지합니다.
 - 전달 상태: local commit `2ae3638`, 12개 source/document 파일과 검증 archive를 준비했습니다. GitHub 연결 API에는 repository create가 없고 웹 `/new`와 local `gh auth status` 모두 미인증이어서 새 private repository를 생성·push하지 못했습니다. 따라서 **delivery blocked**이며 생성 완료로 표시하지 않습니다. 외부인에게 메시지를 보내지 않았습니다.
+
+
+## 2026-12-19 선정 기록
+
+목적: source FAB의 MES Agent workflow 계약을 target FAB의 tool·상태·단위·승인 역할·장비 capability profile에 이식하기 전에 비호환을 결정형으로 차단합니다.
+문맥: SK AX 반도체 MES 표준화·국내외 FAB 확산 직무용 제안 모듈이며, 실제 MES 호출·site 의미 검증·배포 승인은 수행하지 않습니다.
+
+- 전주 검증 우선 확인: `ndndndn1/mes-agent-workflow-replay-gate` 원격 조회는 404이고 local도 12/12 첫날 commit `2ae3638` 뒤 추가 commit이 없습니다. 독립 30-workflow corpus·adapter·policy freeze·20-case holdout·named client·5쌍 시간측정·제안서가 없어 **blocked_week_plan_incomplete**입니다.
+- 자산 점검: mes-agent-action-safety-gate는 개별 action의 role/site/approval admission, mes-agent-workflow-replay-gate는 기록된 다단계 상태·불변식·terminal·compensation replay, process-contract-change-gate는 version 간 schema 호환, manufacturing-data-release-gate는 release evidence, mes-anomaly-operations는 단일 site protocol reliability를 담당합니다. 계정 code search에서 하나의 MES Agent 계약을 두 FAB site profile에 대해 tool·상태·단위·역할·장비 capability로 비교하는 구현은 찾지 못했습니다.
+- 선정 점수(판단 추정): Cross-FAB MES Agent rollout compatibility gate 5×.88×5÷14h=**1.571**; AI Agent search offline quality/latency gate 4.5×.85×4.5÷14=1.229; Kubernetes workload-aware scheduling readiness gate 4×.80×4÷14=.914. 취업확률·시장통계가 아닙니다.
+- 결정형 핵심: canonical input/profile hash, tool schema major/minor·mode·capability coverage, write approval enforcement, state·unit·approval-role mapping coverage와 collision, 장비 capability, stable finding order, fail-closed 판정.
+- 비결정형 판단: site profile의 production 대표성·최신성, mapping의 의미적 진실성, risk exception, 배포 승인, 지원서·제안서 문맥. `compatible`은 실행이나 배포 승인이 아닙니다.
+- 계약: CLI `mes-fab-rollout-gate --input FILE_OR_DASH`; REST `POST /v1/compatibility-checks`, `GET /healthz`; MCP 2026-07-28 stateless stdio JSON-RPC `check_mes_fab_rollout_compatibility`.
+- 첫날 검증: local commit `7348929`, 12개 source/document 파일, 작성자 테스트 47개, 실제 CLI, live REST health/check, MCP stdio structured parity를 통과했습니다. 합성 FAB-A→FAB-B fixture는 `compatible`, findings 0, 실제 tool 실행 0입니다. input hash `7e33752d…d1e11e0`; production compatibility나 현장 효과 증거가 아닙니다.
+- 7일 각2h: 12/19 schema/core/interfaces → 12/20 구현 결과를 보기 전 독립 30 profile-pair 명세 → 12/21 승인된 JSONL/OpenAPI adapter와 source digest → 12/22 version/state/unit/role/approval/equipment policy freeze → 12/23 20-case holdout 1회 → 12/24 named MCP client·malformed/timeout/retry/large-profile → 12/25 5쌍 manual 비교·재현법·한계·직무 제안서.
+- 승격 기준: critical incompatibility recall 100%, reviewed compatible false block ≤5%, unknown/missing/timeout fail-open 0, hash/finding order 재현, CLI/REST/MCP parity, 실제 실행 0, 수동 대비 중앙 검토시간 30% 이상 단축과 정확성 유지. 실패 결과도 보존합니다.
+- 채용 변화: [TMAP Search Engineer R262746](https://www.skcareers.com/Recruit/Detail/R262746)는 12/17 게시·2027/6/30 23:59 마감인 정규직으로, 경력 3년 이상과 검색·데이터 파이프라인·AI Agent 검색·vector 비교·대량 traffic·장애 대응을 요구합니다. TMAP 공식 ESG의 2025 전체 인원은 345명으로 200명 기준을 충족합니다. 영어/TOEIC Speaking 기준은 공고에 명시되지 않아 **확인 필요**이며 반도체가 아니어서 SK AX R262657보다 후순위입니다. R262657은 2027/1/28까지 유효하고 3년 이상·반도체 FAB MES·Agentic AI·국내외 FAB 확산 요구가 유지됩니다. 12/16 Lam Etch Process Engineer는 R&D 역할이라 제외합니다.
+- 산업 변화: [SEMI 12/17 발표](https://www.semi.org/en/semi-commends-samsung-and-tsmc-investments-to-strengthen-us-semiconductor-manufacturing)는 삼성·TSMC의 미국 첨단 제조 투자 합계 약 $119B와 신규 fab 4개를 언급하지만 미국 투자·고용 신호이지 국내 채용 증가 실측은 아닙니다. [SEMI 12/14 ISS 2027](https://www.semi.org/en/semi-press-release/semi-industry-strategy-symposium-2027-to-explore-opportunities-for-the-next-era-of-semiconductor-industry-growth)은 $1T 이후 AI memory·장비·재료·advanced packaging·global fab capacity를 핵심 의제로 제시했습니다.
+- 커뮤니티 변화: [Kubernetes 1.38 Workload-Aware Scheduling](https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/)은 topology-aware scheduling과 CompositePodGroup을 Beta로 올려 core 전체가 Beta가 됐지만 feature gate/API group은 기본 비활성입니다. [MCP Swift SDK Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)은 12/17 2026-07-28 규격과 conformance suite 100%를 공식화했습니다. 이번 모듈의 MCP 규격은 2026-07-28을 유지합니다.
+- 전달 상태: GitHub 연결 API에는 repository create가 없고 local `gh auth status`도 미인증입니다. 새 private repository를 생성·push하지 않았고 **delivery blocked**로 기록합니다. 외부인에게 메시지를 보내지 않았습니다.

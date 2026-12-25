@@ -7,8 +7,8 @@
 토요일 오전(한국시간): 출처·전주 결과 점검, 프로젝트 선정, 계획·프로토타입.
 일요일~목요일: 개선·검증. 금요일: 제안서·재현법·한계 작성.
 2시간/일은 초기 운영 가정이며 다음 선정 때 실제 사용시간으로 조정합니다.
-전주 결과: mes-agent-workflow-replay-gate (2026-12-12~12-18)는 **blocked_week_plan_incomplete** — 첫날 local 코드·42개 작성자 테스트·CLI/live REST/MCP는 완료했으나 원격 private 저장소가 없고 독립 corpus·adapter·policy freeze·holdout·named client·실측·제안서는 미완료.
-이번 주 확정: mes-fab-rollout-compatibility-gate (2026-12-19~12-25, 14시간), **prototype / delivery blocked** — 47개 작성자 테스트와 CLI·live REST·MCP parity 통과, 실제 tool 실행 0건; private 저장소 생성은 연결 API 생성 기능 부재와 local gh 미인증으로 막힘.
+전주 결과: mes-fab-rollout-compatibility-gate (2026-12-19~12-25) **blocked_week_plan_incomplete** — 첫날 47개 테스트 재통과, 원격 미확인·2~7일차 증거 부재; 미매핑 종료 상태의 잘못된 통과 재현.
+이번 주 확정: fab-datahub-reconciliation (2026-12-26~2027-01-01, 14시간) **prototype / delivery blocked** — 합성 예제, 17개 작성자 테스트 및 실제 CLI·REST·MCP stdio 결과 일치; private 저장소 미생성.
 
 ## 선정
 - 목표: 연말까지 안정적 일자리 확보를 돕는 구현·검증·현장 제안 증거.
@@ -278,3 +278,16 @@ project.json: 목적·문맥, 결정형/비결정형, 입력·출력/근거 sche
 - 산업 변화: [SEMI 12/17 발표](https://www.semi.org/en/semi-commends-samsung-and-tsmc-investments-to-strengthen-us-semiconductor-manufacturing)는 삼성·TSMC의 미국 첨단 제조 투자 합계 약 $119B와 신규 fab 4개를 언급하지만 미국 투자·고용 신호이지 국내 채용 증가 실측은 아닙니다. [SEMI 12/14 ISS 2027](https://www.semi.org/en/semi-press-release/semi-industry-strategy-symposium-2027-to-explore-opportunities-for-the-next-era-of-semiconductor-industry-growth)은 $1T 이후 AI memory·장비·재료·advanced packaging·global fab capacity를 핵심 의제로 제시했습니다.
 - 커뮤니티 변화: [Kubernetes 1.38 Workload-Aware Scheduling](https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/)은 topology-aware scheduling과 CompositePodGroup을 Beta로 올려 core 전체가 Beta가 됐지만 feature gate/API group은 기본 비활성입니다. [MCP Swift SDK Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)은 12/17 2026-07-28 규격과 conformance suite 100%를 공식화했습니다. 이번 모듈의 MCP 규격은 2026-07-28을 유지합니다.
 - 전달 상태: GitHub 연결 API에는 repository create가 없고 local `gh auth status`도 미인증입니다. 새 private repository를 생성·push하지 않았고 **delivery blocked**로 기록합니다. 외부인에게 메시지를 보내지 않았습니다.
+
+
+## 2026-12-26 선정 기록
+
+목적: 닫힌 FAB 데이터 구간의 원천·적재 스냅샷을 대조해 건수가 같아도 누락·추가·변경·중복을 식별합니다.
+문맥: [SK AX Data Hub 개발 PL](https://www.skcareers.com/Recruit/Detail/R262781) 직무용 합성 데모; 라이브 수집·재처리·운영 승인은 하지 않습니다.
+
+- 전주: 원격 404, 로컬은 첫날 commit만 확인; 독립 corpus·adapter·policy freeze·holdout·외부 클라이언트·실측·제안서 미확인. 작성자 테스트 47개와 별도로 미매핑 종료 상태가 통과하는 결함을 재현했으며 현장 적합으로 승격하지 않습니다.
+- 신규 정규직 R262781: 12/21 게시, 2027/01/28 23:59 마감, 관련 경력 3년 이상, 경기/인천. 실시간 Data Hub, Java/Spring Boot/Oracle/Kafka, 서비스 전 주기와 품질 개선 리딩. 외국어 우대, 점수 확인 필요. 기존 [R262657](https://www.skcareers.com/Recruit/Detail/R262657)은 유지, [R262415](https://www.skcareers.com/Recruit/Detail/R262415)는 표시 마감일 12/25 경과. 연구직·계약직 제외.
+- 산업·커뮤니티: [산업부 12/22](https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794980) 첨단 메모리·후공정 장비 통제 확대 논의 대응(확정 시행/국내 채용 실측 아님); [Kubernetes 12/22](https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/) OCI seccomp 프로필 Alpha(프로토타입 의존성 아님).
+- 선정 추정: 원천·적재 대사 5×.90×5÷14=1.607; 전주 FAB 호환성 추가 검증 4.5×.70×4.5÷14=1.013; k8s readiness 3×.70×3÷14=.450. 취업확률 아님. 기존 ETL·DLQ·재시도·재처리·lineage·승격검사는 재구현하지 않습니다.
+- 첫날: 합성 원천 2건/적재 2건에서 변경·누락·추가 각 1건 검출; 17개 작성자 테스트, CLI/실제 HTTP/MCP stdio 정상·불일치·보류 일치. 독립 검증·실측 미완료, private repository 생성/push 미실행.
+- 2~7일차: 독립 명세 → 오프라인 어댑터 → 정책 동결 → 고정 holdout → 클라이언트·복원력 → 수동 대조 5쌍·1쪽 제안. 중요 오류 20/20, 정상 오차단 ≤1/20, fail-open 0, 검토 중앙시간 ≥30% 감소와 정확도 유지가 승격 기준입니다.

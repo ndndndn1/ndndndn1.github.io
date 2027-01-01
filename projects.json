@@ -1,32 +1,32 @@
 {
   "schema_version": "1.1",
-  "updated_at": "2026-12-26",
+  "updated_at": "2027-01-02",
   "owner": "ndndndn1",
   "disclosure": "Public index contains reviewed public integration assets and only the currently selected private weekly project; prior private-project inventory is omitted.",
   "active_project": {
-    "name": "fab-datahub-reconciliation",
+    "name": "fab-ingress-coverage",
     "repository_url": null,
     "private": true,
     "status": "blocked_repository_creation",
     "description": [
-      "닫힌 FAB Data Hub 구간의 원천·적재 스냅샷을 읽기 전용으로 대조합니다.",
-      "17개 작성자 테스트 및 CLI·REST·MCP stdio 결과 일치; private 저장소 미생성·독립 검증 미완료."
+      "공통 경로 이전 수신 원장으로 FAB 데이터 원천·적재의 동시 누락을 검사합니다.",
+      "합성 프로토타입·14개 작성자 테스트 완료, private 저장소 미생성·독립 검증 미완료."
     ],
-    "sprint_start": "2026-12-26",
-    "sprint_end": "2027-01-01"
+    "sprint_start": "2027-01-02",
+    "sprint_end": "2027-01-08"
   },
   "projects": [
     {
-      "name": "fab-datahub-reconciliation",
+      "name": "fab-ingress-coverage",
       "repository_url": null,
       "private": true,
       "status": "blocked_repository_creation",
       "description": [
-        "닫힌 FAB Data Hub 구간의 원천·적재 스냅샷을 읽기 전용으로 대조합니다.",
-        "17개 작성자 테스트 및 CLI·REST·MCP stdio 결과 일치; private 저장소 미생성·독립 검증 미완료."
+        "공통 경로 이전 수신 원장으로 FAB 데이터 원천·적재의 동시 누락을 검사합니다.",
+        "합성 프로토타입·14개 작성자 테스트 완료, private 저장소 미생성·독립 검증 미완료."
       ],
-      "sprint_start": "2026-12-26",
-      "sprint_end": "2027-01-01"
+      "sprint_start": "2027-01-02",
+      "sprint_end": "2027-01-08"
     },
     {
       "name": "flow-lineage",

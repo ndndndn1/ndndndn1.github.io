@@ -7,8 +7,8 @@
 토요일 오전(한국시간): 출처·전주 결과 점검, 프로젝트 선정, 계획·프로토타입.
 일요일~목요일: 개선·검증. 금요일: 제안서·재현법·한계 작성.
 2시간/일은 초기 운영 가정이며 다음 선정 때 실제 사용시간으로 조정합니다.
-전주 결과: mes-fab-rollout-compatibility-gate (2026-12-19~12-25) **blocked_week_plan_incomplete** — 첫날 47개 테스트 재통과, 원격 미확인·2~7일차 증거 부재; 미매핑 종료 상태의 잘못된 통과 재현.
-이번 주 확정: fab-datahub-reconciliation (2026-12-26~2027-01-01, 14시간) **prototype / delivery blocked** — 합성 예제, 17개 작성자 테스트 및 실제 CLI·REST·MCP stdio 결과 일치; private 저장소 미생성.
+전주 결과: fab-datahub-reconciliation (2026-12-26~2027-01-01) **blocked_week_plan_incomplete** — 테스트 17개 재통과; 양쪽 동시 누락 재현, 독립 평가·실측·제안 증거 미확인.
+이번 주 확정: fab-ingress-coverage (2027-01-02~01-08, 14시간) **prototype / delivery blocked** — 수신 원장으로 공통 누락 탐지; 14개 작성자 테스트·CLI/REST/MCP stdio 일치.
 
 ## 선정
 - 목표: 연말까지 안정적 일자리 확보를 돕는 구현·검증·현장 제안 증거.
@@ -291,3 +291,17 @@ project.json: 목적·문맥, 결정형/비결정형, 입력·출력/근거 sche
 - 선정 추정: 원천·적재 대사 5×.90×5÷14=1.607; 전주 FAB 호환성 추가 검증 4.5×.70×4.5÷14=1.013; k8s readiness 3×.70×3÷14=.450. 취업확률 아님. 기존 ETL·DLQ·재시도·재처리·lineage·승격검사는 재구현하지 않습니다.
 - 첫날: 합성 원천 2건/적재 2건에서 변경·누락·추가 각 1건 검출; 17개 작성자 테스트, CLI/실제 HTTP/MCP stdio 정상·불일치·보류 일치. 독립 검증·실측 미완료, private repository 생성/push 미실행.
 - 2~7일차: 독립 명세 → 오프라인 어댑터 → 정책 동결 → 고정 holdout → 클라이언트·복원력 → 수동 대조 5쌍·1쪽 제안. 중요 오류 20/20, 정상 오차단 ≤1/20, fail-open 0, 검토 중앙시간 ≥30% 감소와 정확도 유지가 승격 기준입니다.
+
+
+## 2027-01-02 선정 기록
+
+목적: 공통 처리 경로 이전의 별도 수신 원장과 두 스냅샷의 이벤트 키를 대조해 양쪽 동시 누락을 식별합니다.
+문맥: 제조 데이터 품질 개선 직무용 합성 데모; 기존 값·시간 대사와 ETL·재시도·lineage는 재구현하지 않습니다.
+
+- 전주: 원격 404, 로컬 첫날 커밋만 확인. 17개 작성자 테스트 재통과; 동일 E2 누락에도 두 입력이 같으면 기존 판정 match. 독립 홀드아웃·실측·후속 제안서 미확인.
+- 채용 변화: [엠이엠씨코리아 Data Scientist](https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55965509) 12/30, 천안, 정규직·경력무관, 01/20 마감. 상세 미러는 TOEIC 700 또는 회화 IM 이상을 우대로 표시; TOEIC Speaking 110 인정 여부 확인 필요. [SK AX 제조 Data Hub](https://www.skcareers.com/Recruit/Detail/R262781), [반도체 MES](https://www.skcareers.com/Recruit/Detail/R262657)는 기존 후보 유지.
+- [SK하이닉스 12/27](https://news.skhynix.com/en/mass-production-hbm4e/) 8단 HBM4E 양산 개시 발표; [산업부 01/01](https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view) 12월 반도체 수출 700억 달러 상회 발표. 채용 증가 수치가 아님. [Kubernetes 12/29](https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/) API 서버 쓰기 시 할당 절감, 이 모듈의 런타임 의존성 아님.
+- 선정 추정: 수신 원장 대조 5×.88×5÷14=1.571, 공정 계측 샘플 추적 4×.70×5÷14=1.000, MCP 호환 검사 3×.80×3÷14=.514. 취업확률 아님.
+- 첫날 작성자 테스트 14개와 세 인터페이스 결과 일치. 예제 원장 2건, 양쪽 사본 각 1건 → MISSING_BOTH(E2). no write. 원장 독립성은 사람 검토이며 확인되지 않음. 제공된 원장과의 일치는 운영 적합 판정이 아님.
+- 2~7일차: 독립 명세 → 오프라인 어댑터 → 경계·정책 동결 → 고정 평가 → 외부 클라이언트 → 5쌍 수동 검토·제안서. 중요 결함 20/20, 정상 오차단 ≤1/20, fail-open 0, 중앙시간 ≥30% 감소와 정확성 유지.
+- 비공개 저장소 생성 미실행: 연결 API에 저장소 생성 기능 없음, 로컬 gh 미인증, 브라우저의 ndndndn1 계정 전환에 재로그인 필요. 다른 계정에는 생성하지 않음.
